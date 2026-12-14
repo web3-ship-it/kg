@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATOM CHANAKAN Y2K - เว็บไซต์รวมผลงานเพลง อะตอม ชนกันต์ (HTML Frameset)</title>
+    <!-- โหลด Tailwind CSS สำหรับช่วยจัด Layout ที่ยืดหยุ่นและรองรับมือถือ -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์สไตล์ไทยย้อนยุคและโมเดิร์น -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,400&family=Kodchasan:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ตั้งค่าฟอนต์หลักให้คล้าย TH Kodchasal ตามต้นฉบับในรูป */
+        body {
+            font-family: 'Kodchasan', sans-serif;
+            background-color: #008080; /* สีพื้นหลัง Windows 98 / Y2K Classic */
+            background-image: 
+                radial-gradient(#ffffff22 1px, transparent 1px),
+                radial-gradient(#ffffff22 1px, #008080 1px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .font-pixel {
+            font-family: 'VT323', monospace;
+        }
+
+        .font-y2k {
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        /* กรอบนูนและกรอบยุบสไตล์ Windows 98 / Y2K Frameset */
+        .win98-window {
+            background-color: #c0c0c0;
+            border-top: 3px solid #ffffff;
+            border-left: 3px solid #ffffff;
+            border-right: 3px solid #404040;
+            border-bottom: 3px solid #404040;
+            box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.45);
+        }
+
+        .win98-inset {
+            background-color: #ffffff;
+            border-top: 3px solid #808080;
+            border-left: 3px solid #808080;
+            border-right: 3px solid #ffffff;
+            border-bottom: 3px solid #ffffff;
+        }
+
+        .win98-btn {
+            background-color: #c0c0c0;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #404040;
+            border-bottom: 2px solid #404040;
+            transition: all 0.05s;
+            cursor: pointer;
+        }
+
+        .win98-btn:active, .win98-btn.active {
+            border-top: 2px solid #404040;
+            border-left: 2px solid #404040;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+            background-color: #d4d0c8;
+            transform: translate(1px, 1px);
+        }
+
+        /* แถบแบ่งเฟรมจำลอง (Frameset Divider) */
+        .frame-divider-h {
+            height: 6px;
+            background: #c0c0c0;
+            border-top: 1px solid #ffffff;
+            border-bottom: 1px solid #808080;
+            cursor: row-resize;
+        }
+
+        .frame-divider-v {
+            width: 6px;
+            background: #c0c0c0;
+            border-left: 1px solid #ffffff;
+            border-right: 1px solid #808080;
+            cursor: col-resize;
+        }
+
+        /* พื้นหลังตารางกราฟิก Y2K โทนสีฟ้า-คราม (CYANTIST Theme) สำหรับ Top Frame */
+        .top-frame-bg {
+            background: linear-gradient(135deg, #0052d4 0%, #00b4db 45%, #00f2fe 80%, #a8ff78 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .top-frame-grid {
+            background-image: linear-gradient(rgba(255,255,255,0.25) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.25) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+
+        /* ลิงก์สไตล์ HTML ยุค 90/2000 ใน Left Frame */
+        .retro-link {
+            display: block;
+            padding: 4px 8px;
+            margin: 2px 0;
+            color: #0000EE;
+            text-decoration: underline;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.15s;
+        }
+
+        .retro-link:hover {
+            background-color: #cffafe;
+            color: #0369a1;
+            padding-left: 12px;
+        }
+
+        .retro-link.active-menu {
+            background-color: #003366;
+            color: #00ffff;
+            text-decoration: none;
+            box-shadow: inset 1px 1px 2px #000;
+        }
+
+        /* สไตล์เครื่องเล่น Winamp Y2K */
+        .winamp-box {
+            background: linear-gradient(180deg, #2b2d42 0%, #1a1b26 100%);
+            border: 2px solid #5c6370;
+            color: #00ff66;
+        }
+
+        /* Custom Scrollbar สไตล์ย้อนยุค */
+        ::-webkit-scrollbar {
+            width: 14px;
+            height: 14px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #dfdfdf;
+            border-left: 1px solid #808080;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c0c0c0;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #404040;
+            border-bottom: 2px solid #404040;
+        }
+
+        /* เอฟเฟกต์ตัวหนังสือวิ่ง Marquee */
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marqueeAnim 14s linear infinite;
+        }
+        .marquee-container:hover .marquee-text {
+            animation-play-state: paused;
+        }
+        @keyframes marqueeAnim {
+            0%   { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        /* อนิเมชันแผ่น CD หมุน */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .cd-spin {
+            animation: spinSlow 4s linear infinite;
+        }
+        .cd-paused {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col p-2 sm:p-4 select-none sm:select-auto">
+
+    <!-- แถบเครื่องมือด้านบนสุดของจำลอง Atom / Browser -->
+    <div class="max-w-7xl w-full mx-auto mb-2 flex flex-wrap items-center justify-between gap-2 bg-[#c0c0c0] p-2 win98-window rounded-t-lg">
+        <div class="flex items-center gap-2">
+            <span class="inline-block w-3 h-3 rounded-full bg-red-500 border border-black/30"></span>
+            <span class="inline-block w-3 h-3 rounded-full bg-yellow-400 border border-black/30"></span>
+            <span class="inline-block w-3 h-3 rounded-full bg-green-500 border border-black/30"></span>
+            <span class="font-y2k font-bold text-xs sm:text-sm text-gray-900 ml-1">
+                📁 C:\Users\Administrator\Desktop\Atom_Chanakan\index.html (HTML Frameset Y2K)
+            </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+            <!-- ปุ่มดูโค้ด HTML ต้นฉบับสำหรับส่งงาน / เปิดใน Atom -->
+            <button onclick="openCodeModal()" class="win98-btn px-3 py-1 text-xs sm:text-sm font-bold text-blue-900 flex items-center gap-1.5 rounded">
+                <span>💻</span>
+                <span>ดูโค้ดแยกไฟล์ (Atom / ส่งงาน)</span>
+            </button>
+            <!-- ปุ่มรีเซ็ตกลับหน้าแรก -->
+            <button onclick="loadPage('home')" class="win98-btn px-3 py-1 text-xs sm:text-sm font-bold text-gray-800 flex items-center gap-1 rounded">
+                <span>🏠</span>
+                <span class="hidden sm:inline">หน้าแรก (index.html)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- กรอบหน้าต่างหลักของเว็บไซต์ (จำลอง <frameset rows="24%,76%">) -->
+    <div class="max-w-7xl w-full mx-auto flex-1 flex flex-col win98-window rounded-b-lg overflow-hidden" style="min-height: 82vh;">
+        
+        <!-- Title Bar ของ Browser Y2K -->
+        <div class="bg-gradient-to-r from-[#001f4d] via-[#0077b6] to-[#00b4d8] text-white px-3 py-1.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-base">🎙️</span>
+                <span class="font-bold text-xs sm:text-sm tracking-wide">Microsoft Internet Explorer - [ATOM CHANAKAN - Soul & Pop Music Archive]</span>
+            </div>
+            <div class="flex items-center gap-1">
+                <span class="text-[11px] bg-white/20 px-2 py-0.5 rounded font-pixel">CYANTIST Y2K</span>
+            </div>
+        </div>
+
+        <!-- Address Bar จำลอง -->
+        <div class="bg-[#c0c0c0] px-2 py-1 border-b border-gray-500 flex items-center gap-2 text-xs">
+            <span class="font-bold text-gray-700">Address:</span>
+            <div class="win98-inset flex-1 px-2 py-0.5 text-gray-800 font-mono truncate flex items-center justify-between">
+                <span id="current-url-display">file:///C:/Users/Administrator/Desktop/Atom_Chanakan/index.html</span>
+                <span class="text-[10px] text-cyan-800 font-bold hidden sm:inline">target="right"</span>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- 1. TOP FRAME (top.html) -->
+        <!-- ============================================================== -->
+        <header id="frame-top" class="top-frame-bg top-frame-grid border-b-4 border-[#808080] py-3 sm:py-5 px-4 relative">
+            <!-- ป้ายชื่อไฟล์จำลองมุมขวาบน -->
+            <span class="absolute top-1.5 right-2 bg-black/75 text-[#00ffff] font-pixel text-xs px-2 py-0.5 rounded border border-white/40 z-10">
+                frame: top.html
+            </span>
+
+            <!-- ของตกแต่งสไตล์ Y2K -->
+            <div class="flex items-center justify-between max-w-6xl mx-auto">
+                <div class="hidden md:flex flex-col items-center bg-white/90 backdrop-blur-sm p-2 rounded-lg border-2 border-black shadow-[3px_3px_0px_#000]">
+                    <span class="text-2xl">💿</span>
+                    <span class="font-pixel text-xs font-bold text-cyan-700">CYANTIST</span>
+                </div>
+
+                <!-- จำลองแท็ก <marquee> ตามโค้ดในภาพ top.html -->
+                <div class="flex-1 mx-2 sm:mx-6 bg-white/95 border-2 border-black rounded-xl py-2 px-3 shadow-[4px_4px_0px_#000]">
+                    <div class="marquee-container">
+                        <div class="marquee-text font-bold text-2xl sm:text-4xl md:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-blue-800 via-cyan-600 to-teal-600 drop-shadow-sm">
+                            🎙️ ✨ ATOM CHANAKAN — SOUL & POP MUSIC ARCHIVE (อะตอม ชนกันต์ รัตนอุดม) ✨ 🎶
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex flex-col items-center bg-white/90 backdrop-blur-sm p-2 rounded-lg border-2 border-black shadow-[3px_3px_0px_#000]">
+                    <span class="text-2xl">🎹</span>
+                    <span class="font-pixel text-xs font-bold text-blue-800">SOUL POP</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- เส้นแบ่งแนวนอน (จำลอง <frameset rows="30%,70%">) -->
+        <div class="frame-divider-h" title="เส้นแบ่งเฟรมบนและล่าง (Frameset Rows)"></div>
+
+        <!-- ============================================================== -->
+        <!-- ส่วนล่างแบ่งซ้าย-ขวา (จำลอง <frameset cols="20%,80%">) -->
+        <!-- ============================================================== -->
+        <div class="flex-1 flex flex-col md:flex-row overflow-hidden bg-white">
+            
+            <!-- ========================================================== -->
+            <!-- 2. LEFT FRAME (left.html) - เมนูหลัก 17 รายการ -->
+            <!-- ========================================================== -->
+            <aside id="frame-left" class="w-full md:w-64 lg:w-72 bg-[#eef8ff] border-b-4 md:border-b-0 md:border-r-4 border-[#808080] flex flex-col relative shrink-0">
+                <!-- ป้ายบอกชื่อไฟล์ -->
+                <div class="bg-[#d0e8f8] border-b border-gray-400 px-3 py-1.5 flex items-center justify-between">
+                    <span class="font-pixel text-xs text-blue-900 font-bold">frame: left.html</span>
+                    <span class="text-[11px] text-gray-700">14 บทเพลง + 3 เมนู</span>
+                </div>
+
+                <!-- หัวข้อเมนูหลักตามต้นฉบับในภาพ left.html -->
+                <div class="p-3 text-center border-b-2 border-dashed border-cyan-400 bg-gradient-to-b from-cyan-100 to-transparent">
+                    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 tracking-wide">
+                        📌 เมนูหลัก
+                    </h2>
+                    <p class="text-[11px] text-gray-600 mt-0.5">คลิกเลือกเพลงเพื่อเปิดใน <code class="bg-cyan-200 px-1 rounded">target="right"</code></p>
+                </div>
+
+                <!-- รายการลิงก์ทั้ง 17 เมนู -->
+                <nav id="menu-list" class="p-2 sm:p-3 overflow-y-auto max-h-60 md:max-h-none flex-1 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-1 gap-1 text-center md:text-center text-sm sm:text-base">
+                    <!-- รายการเมนูจะถูกสร้างด้วย JavaScript -->
+                </nav>
+
+                <!-- Mini Y2K Synth Player (เครื่องเล่นทำนองเปียโนไฟฟ้าสไตล์อะตอม ชนกันต์) -->
+                <div class="p-2.5 border-t-2 border-gray-400 bg-[#cfe0ec]">
+                    <div class="winamp-box rounded-lg p-2.5 shadow-inner">
+                        <div class="flex items-center justify-between border-b border-gray-600 pb-1 mb-2">
+                            <span class="font-pixel text-xs text-cyan-300 tracking-wider">ATOM E-PIANO SYNTH</span>
+                            <span id="audio-status-badge" class="font-pixel text-[11px] px-1.5 bg-gray-800 text-gray-400 rounded">STOPPED</span>
+                        </div>
+                        
+                        <div class="flex items-center gap-2 mb-2">
+                            <div id="cd-icon" class="w-9 h-9 rounded-full bg-gradient-to-tr from-blue-600 via-cyan-400 to-teal-200 flex items-center justify-center border-2 border-white shrink-0 cd-spin cd-paused">
+                                <div class="w-2.5 h-2.5 rounded-full bg-gray-900 border border-white"></div>
+                            </div>
+                            <div class="overflow-hidden flex-1">
+                                <div id="player-genre-title" class="font-bold text-xs text-white truncate">เพลง: ประวัติ อะตอม ชนกันต์</div>
+                                <div id="player-bpm-info" class="font-pixel text-xs text-[#00ffff]">BPM: 96 | Soul Rhodes</div>
+                            </div>
+                        </div>
+
+                        <!-- Visualizer แท่งเสียงจำลอง -->
+                        <div id="visualizer-bars" class="flex items-end justify-between h-5 gap-0.5 mb-2 px-1 bg-black/50 rounded p-0.5">
+                            <div class="w-full bg-[#00ffff] h-1 transition-all duration-100"></div>
+                            <div class="w-full bg-[#38bdf8] h-2 transition-all duration-100"></div>
+                            <div class="w-full bg-[#818cf8] h-1 transition-all duration-100"></div>
+                            <div class="w-full bg-[#34d399] h-3 transition-all duration-100"></div>
+                            <div class="w-full bg-[#fef08a] h-1 transition-all duration-100"></div>
+                            <div class="w-full bg-[#00ffff] h-2 transition-all duration-100"></div>
+                            <div class="w-full bg-[#38bdf8] h-1 transition-all duration-100"></div>
+                            <div class="w-full bg-[#818cf8] h-2 transition-all duration-100"></div>
+                        </div>
+
+                        <!-- ปุ่มควบคุมการเล่น (Prev / Play-Pause / Stop / Next) -->
+                        <div class="grid grid-cols-4 gap-1">
+                            <button onclick="playPrevSong()" title="เพลงก่อนหน้า" class="win98-btn text-black font-bold text-xs py-1 px-1 rounded flex items-center justify-center">
+                                ⏮️
+                            </button>
+                            <button onclick="togglePlayMusic()" id="btn-play-pause" class="col-span-2 win98-btn text-black font-bold text-xs py-1 px-1.5 rounded flex items-center justify-center gap-1">
+                                <span>▶️</span> <span>เล่นทำนอง</span>
+                            </button>
+                            <button onclick="stopMusic()" title="หยุดเล่น" class="win98-btn text-black font-bold text-xs py-1 px-1 rounded flex items-center justify-center">
+                                ⏹️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- เส้นแบ่งแนวตั้ง (จำลอง <frameset cols="20%,80%">) -->
+            <div class="hidden md:block frame-divider-v" title="เส้นแบ่งเฟรมซ้ายและขวา (Frameset Cols)"></div>
+
+            <!-- ========================================================== -->
+            <!-- 3. RIGHT FRAME (right.html & page1.html - page15.html) -->
+            <!-- ========================================================== -->
+            <main id="frame-right" class="flex-1 bg-[#f9fcff] overflow-y-auto p-4 sm:p-6 md:p-8 relative">
+                <!-- แถบสถานะไฟล์ที่กำลังแสดงใน Right Frame -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-5 border-b-2 border-cyan-200">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-blue-800 text-white font-pixel text-xs px-2.5 py-1 rounded shadow-sm">
+                            frame: right.html
+                        </span>
+                        <span id="active-file-tag" class="bg-cyan-100 text-cyan-900 border border-cyan-300 font-mono text-xs px-2.5 py-0.5 rounded font-bold">
+                            กำลังแสดงไฟล์: right.html
+                        </span>
+                    </div>
+                    <button onclick="openSingleFileCode()" class="text-xs bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-300 px-2.5 py-1 rounded font-semibold transition">
+                        📄 ดูโค้ด HTML ของหน้านี้
+                    </button>
+                </div>
+
+                <!-- พื้นที่เนื้อหาหลักที่จะเปลี่ยนไปตามเมนูที่คลิก -->
+                <div id="right-content-area" class="max-w-4xl mx-auto">
+                    <!-- เนื้อหาจะถูก Render ด้วย JavaScript -->
+                </div>
+            </main>
+        </div>
+
+        <!-- Status Bar ด้านล่างสุดของหน้าต่าง -->
+        <footer class="bg-[#c0c0c0] border-t-2 border-white px-3 py-1 text-xs text-gray-800 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-green-600"></span>
+                <span id="status-bar-text">Done - โหลดเว็บไซต์รวมผลงานเพลง อะตอม ชนกันต์ เรียบร้อยแล้ว</span>
+            </div>
+            <div class="font-pixel text-sm text-gray-700">
+                Atom Chanakan Archive • HTML Frameset Y2K
+            </div>
+        </footer>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MODAL: หน้าต่างแสดงโค้ด HTML ต้นฉบับสำหรับคัดลอกไปใส่ Atom / ส่งงาน -->
+    <!-- ================================================================== -->
+    <div id="code-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-2 sm:p-4 z-50">
+        <div class="win98-window w-full max-w-4xl rounded-lg overflow-hidden flex flex-col max-h-[90vh]">
+            <!-- Title Bar -->
+            <div class="bg-[#000080] text-white px-3 py-2 flex items-center justify-between">
+                <div class="flex items-center gap-2 font-bold text-xs sm:text-sm">
+                    <span>📝</span>
+                    <span>Atom Code Generator - โค้ด HTML แยกไฟล์ตามโครงสร้าง Frameset</span>
+                </div>
+                <button onclick="closeCodeModal()" class="win98-btn text-black font-bold px-2 py-0.5 text-xs rounded">✕ ปิด</button>
+            </div>
+
+            <!-- คำแนะนำการใช้งาน -->
+            <div class="bg-cyan-50 border-b border-cyan-300 px-4 py-2 text-xs sm:text-sm text-gray-800">
+                💡 <b>วิธีนำไปใช้งานใน Atom / VS Code:</b> สร้างโฟลเดอร์ชื่อ <code class="bg-gray-200 px-1 rounded">atom-chanakan</code> แล้วสร้างไฟล์ตามแท็บด้านล่างนี้ วางโค้ดให้ตรงชื่อไฟล์ จากนั้นดับเบิลคลิกเปิดไฟล์ <b>index.html</b> ได้เลย!
+            </div>
+
+            <!-- แท็บเลือกไฟล์ -->
+            <div class="bg-[#d4d0c8] px-3 pt-2 border-b border-gray-400 flex flex-wrap gap-1" id="code-file-tabs">
+                <button onclick="selectCodeTab('index.html')" data-tab="index.html" class="code-tab win98-btn px-2.5 py-1 text-xs font-bold rounded-t">index.html</button>
+                <button onclick="selectCodeTab('top.html')" data-tab="top.html" class="code-tab win98-btn px-2.5 py-1 text-xs font-bold rounded-t">top.html</button>
+                <button onclick="selectCodeTab('left.html')" data-tab="left.html" class="code-tab win98-btn px-2.5 py-1 text-xs font-bold rounded-t">left.html</button>
+                <button onclick="selectCodeTab('right.html')" data-tab="right.html" class="code-tab win98-btn px-2.5 py-1 text-xs font-bold rounded-t">right.html</button>
+                <button onclick="selectCodeTab('current_page')" data-tab="current_page" id="tab-current-genre" class="code-tab win98-btn px-2.5 py-1 text-xs font-bold rounded-t text-blue-900">page1.html (หน้าปัจจุบัน)</button>
+            </div>
+
+            <!-- กล่องแสดงโค้ด -->
+            <div class="p-3 bg-[#1e1e1e] flex-1 overflow-auto relative">
+                <pre id="code-output-box" class="text-green-400 font-mono text-xs sm:text-sm leading-relaxed whitespace-pre-wrap select-all"></pre>
+            </div>
+
+            <!-- แถบปุ่มคัดลอกด้านล่าง -->
+            <div class="bg-[#c0c0c0] p-3 border-t border-white flex flex-wrap items-center justify-between gap-2">
+                <span id="copy-feedback" class="text-xs font-bold text-green-800"></span>
+                <div class="flex gap-2">
+                    <button onclick="copyGeneratedCode()" class="win98-btn px-4 py-1.5 text-xs sm:text-sm font-bold text-blue-900 rounded flex items-center gap-1.5">
+                        <span>📋</span>
+                        <span>คัดลอกโค้ดไฟล์นี้</span>
+                    </button>
+                    <button onclick="closeCodeModal()" class="win98-btn px-4 py-1.5 text-xs sm:text-sm font-bold text-gray-800 rounded">
+                        ปิดหน้าต่าง
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- JAVASCRIPT LOGIC: ข้อมูลทั้ง 17 หน้า, ระบบเสียงสังเคราะห์ และตัวสร้างโค้ด -->
+    <!-- ================================================================== -->
+    <script>
+        // ข้อมูลโปรไฟล์ผู้จัดทำ (ผู้ใช้สามารถแก้ไขได้ในหน้า page15.html)
+        let creatorProfile = {
+            name: "เด็กชาย/นางสาว แฟนคลับพี่อะตอม ชนกันต์",
+            nickname: "อะตอม (Atom)",
+            grade: "มัธยมศึกษาปีที่ 2 / ห้อง 1",
+            studentId: "เลขที่ 15",
+            school: "โรงเรียนตัวอย่างวิทยา",
+            favoriteSong: "Please, ทางของฝุ่น และ อ้าว",
+            motto: "ทุกความรู้สึกถูกถ่ายทอดผ่านบทเพลงของ อะตอม ชนกันต์ 🎙️💙"
+        };
+
+        // ฐานข้อมูลครบทั้ง 17 เมนูสำหรับ อะตอม ชนกันต์ รัตนอุดม (Atom Chanakan)
+        const pagesData = [
+            {
+                id: "home",
+                file: "right.html",
+                menuTitle: "หน้าแรก",
+                title: "อะตอม ชนกันต์ รัตนอุดม (Atom Chanakan)",
+                subtitle: "นักร้องและนักแต่งเพลงแนว Soul-Pop แห่งค่าย White Music (GMM Grammy)",
+                releaseYear: "เข้าสู่วงการ: พ.ศ. 2557",
+                album: "CYANTIST (2017) • SIDETRACKS (2020) • exit (2024)",
+                bpm: 96,
+                synthType: "please",
+                badgeColor: "bg-blue-700",
+                image: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80",
+                fallbackText: "ATOM+CHANAKAN+PROFILE",
+                isArtistBio: true,
+                story: "ชนกันต์ รัตนอุดม ชื่อเล่น อะตอม (เกิดวันที่ 15 ธันวาคม พ.ศ. 2534) สำเร็จการศึกษาระดับปริญญาตรีจากคณะนิติศาสตร์ มหาวิทยาลัยธรรมศาสตร์ อะตอมเริ่มต้นเส้นทางดนตรีจากการเป็นนักแต่งเพลงเบื้องหลังฝีมือเฉียบคม โดยแต่งเพลงฮิตระดับตำนานให้ศิลปินรุ่นพี่มากมาย เช่น 'รักเอย' (ดา เอ็นโดรฟิน) และ 'ปล่อย' (ป๊อบ ปองกูล) ก่อนจะเปิดตัวเป็นศิลปินเดี่ยวเต็มตัวในปี พ.ศ. 2558 กับซิงเกิลแรก 'Please' ที่โด่งดังถล่มทลายทั่วประเทศ ด้วยเอกลักษณ์การร้องสไตล์ Soul-Pop ผสมกลิ่นอาย Blues และ Funk พร้อมเนื้อเพลงที่ถ่ายทอดความรู้สึก 'คนธรรมดาที่อกหัก' ได้อย่างตรงไปตรงมาและจริงใจที่สุด",
+                lyricHighlight: "“ดนตรีของผมคือการเล่าเรื่องจริงของมนุษย์ เวลาเรารัก เวลาเราเสียใจ หรือเวลาที่เราแอบประชดตัวเองเบา ๆ” — อะตอม ชนกันต์",
+                highlights: [
+                    "คว้ารางวัลใหญ่จากเวที JOOX Thailand Music Awards 2017 ถึง 5 สาขา จากเพลง 'อ้าว'",
+                    "อัลบั้มเต็มชุดแรก 'CYANTIST' (2017) มาจากคำว่า Cyan (สีฟ้าครามที่ชอบ) + Scientist",
+                    "แต่งเนื้อร้องและทำนองเองเกือบทุกเพลง พร้อมเล่นกีตาร์และเปียโนประกอบการแต่งเพลง",
+                    "มีผลงานอัลบั้มต่อเนื่องอย่าง 'SIDETRACKS' (2020) และ 'exit' (2024)"
+                ],
+                credits: ["รักเอย - ดา เอ็นโดรฟิน", "ปล่อย - ป๊อบ ปองกูล", "เอาแต่ใจ - UrboyTJ", "นักวิทยาศาสตร์ (CYANTIST)"]
+            },
+            {
+                id: "page1",
+                file: "page1.html",
+                menuTitle: "Please",
+                title: "Please (พลีส) — ซิงเกิลแจ้งเกิด",
+                subtitle: "บทเพลงอ้อนวอนของคนแอบรักที่ไม่อยากเป็นแค่เพื่อนอีกต่อไป",
+                releaseYear: "พ.ศ. 2558 (ค.ศ. 2015)",
+                album: "CYANTIST",
+                bpm: 88,
+                synthType: "please",
+                badgeColor: "bg-cyan-600",
+                image: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80",
+                fallbackText: "ATOM+-+PLEASE",
+                story: "ซิงเกิลเปิดตัวในฐานะศิลปินเดี่ยวของ อะตอม ชนกันต์ ภายใต้สังกัด White Music ที่สร้างปรากฏการณ์ขึ้นอันดับ 1 ทุกชาร์ตวิทยุและสตรีมมิงทั่วประเทศ เพลงนี้บอกเล่าความรู้สึกอึดอัดของคนที่แอบรักเพื่อนสนิท จนวันหนึ่งความรู้สึกมันล้นเกินกว่าจะเก็บไว้ได้อีก จึงต้องเอ่ยปากขอร้องว่า 'อย่าใจร้ายกับฉันเลย'",
+                lyricHighlight: "“อย่าใจร้ายกับฉันเลย โปรดเห็นใจฉันหน่อย อย่าปล่อยให้ฉันต้องคอยอย่างนี้...”",
+                highlights: [
+                    "แนวเพลง: Soul-Pop จังหวะปานกลาง เน้นเสียงเปียโนไฟฟ้า (Rhodes) และเครื่องเป่าทองเหลือง",
+                    "ยอดเข้าชมมิวสิกวิดีโอบน YouTube ทะลุหลัก 100 ล้านวิวอย่างรวดเร็ว",
+                    "ทำให้ชื่อของ 'อะตอม ชนกันต์' กลายเป็นศิลปินหน้าใหม่ที่น่าจับตามองที่สุดแห่งปี"
+                ],
+                credits: ["คำร้อง/ทำนอง: ชนกันต์ รัตนอุดม", "เรียบเรียง: กันต์ รุจิณรงค์ / กวิน อินทวงษ์", "สังกัด: White Music"]
+            },
+            {
+                id: "page2",
+                file: "page2.html",
+                menuTitle: "แผลเป็น (Scar)",
+                title: "แผลเป็น (Scar)",
+                subtitle: "ร่องรอยความทรงจำที่แม้เวลาจะผ่านไปนานแค่ไหน ก็ไม่เคยจางหายไปจากใจ",
+                releaseYear: "พ.ศ. 2558 (ค.ศ. 2015)",
+                album: "CYANTIST",
+                bpm: 76,
+                synthType: "scar",
+                badgeColor: "bg-blue-700",
+                image: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80",
+                fallbackText: "ATOM+-+SCAR",
+                story: "ซิงเกิลที่ 2 ที่ตอกย้ำฝีมือการเขียนเพลงอันลึกซึ้งของอะตอม โดยเปรียบเทียบ 'ความรักในอดีต' กับ 'รอยแผลเป็น' บนร่างกาย ที่ถึงแม้แผลจะหายเจ็บแล้ว แต่ร่องรอยของมันยังคงอยู่ให้เรานึกถึงเรื่องราวในวันเก่าทุกครั้งที่มองเห็น",
+                lyricHighlight: "“ถึงแม้ว่าแผลจะหายดี แต่รอยที่ยังอยู่ย้ำเตือนว่าฉันเคยรักเธอมากแค่ไหน...”",
+                highlights: [
+                    "แนวเพลง: Soul Ballad ช้าซึ้ง โชว์พลังเสียงร้องและลูกเอื้อนสไตล์โซลอย่างเต็มเปี่ยม",
+                    "โดดเด่นด้วยเสียงโซโล่กีตาร์และเครื่องสายที่ช่วยขับอารมณ์ความเหงา",
+                    "เป็นหนึ่งในเพลงช้าที่แฟนเพลงเรียกร้องให้ร้องสดในคอนเสิร์ตมากที่สุด"
+                ],
+                credits: ["คำร้อง/ทำนอง: ชนกันต์ รัตนอุดม", "อัลบั้ม: CYANTIST", "ยอดวิว MV: กว่า 150 ล้านวิว"]
+            },
+            {
+                id: "page3",
+                file: "page3.html",
+                menuTitle: "ทางของฝุ่น (Dust)",
+                title: "ทางของฝุ่น (Dust)",
+                subtitle: "เพลงรักเจียมตัวของคนที่ไม่คู่ควร เป็นได้เพียงฝุ่นละอองที่คอยมองอยู่ห่าง ๆ",
+                releaseYear: "พ.ศ. 2559 (ค.ศ. 2016)",
+                album: "CYANTIST",
+                bpm: 74,
+                synthType: "dust",
+                badgeColor: "bg-slate-700",
+                image: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=80",
+                fallbackText: "ATOM+-+DUST",
+                story: "หนึ่งในบทเพลงที่เศร้าและกินใจที่สุดของอะตอม ชนกันต์ เล่าเรื่องราวของความรักที่แตกต่างกันราวฟ้ากับเหว เมื่ออีกฝ่ายสูงส่งเกินเอื้อม ตัวเราจึงเปรียบเสมือน 'ฝุ่น' ที่ทำได้เพียงเฝ้ามองและยินดีกับความสำเร็จของเขาอยู่ห่าง ๆ โดยไม่กล้าเข้าไปรบกวน",
+                lyricHighlight: "“ฉันก็รู้ว่าฉันมันเป็นแค่ฝุ่น ไม่มีสิทธิ์จะไปคู่ควรกับเธอ...”",
+                highlights: [
+                    "แนวเพลง: Acoustic Soul-Pop ผสมกลิ่นอาย Blues ที่บาดลึก",
+                    "ยอดเข้าชมมิวสิกวิดีโอบน YouTube ทะลุ 200 ล้านวิว",
+                    "ท่อนโซโล่และอารมณ์เสียงร้องช่วงท้ายเพลงได้รับคำชมอย่างล้นหลาม"
+                ],
+                credits: ["คำร้อง/ทำนอง: ชนกันต์ รัตนอุดม", "อัลบั้ม: CYANTIST", "สถานะ: เพลงฮิต 200M+ Views"]
+            },
+            {
+                id: "page4",
+                file: "page4.html",
+                menuTitle: "อ้าว",
+                title: "อ้าว (Aw)",
+                subtitle: "เพลงฮิตจังหวะสนุกแฝงอารมณ์ประชดประชันคนที่เคยทิ้งเราไป แต่สุดท้ายกลับมาหา",
+                releaseYear: "พ.ศ. 2559 (ค.ศ. 2016)",
+                album: "CYANTIST",
+                bpm: 114,
+                synthType: "aw",
+                badgeColor: "bg-teal-600",
+                image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
+                fallbackText: "ATOM+-+AW",
+                story: "พลิกโฉมจากเพลงช้าอกหักมาเป็นเพลงจังหวะสนุกกวน ๆ กับคำอุทานสั้น ๆ อย่างคำว่า 'อ้าว' ที่เล่าถึงแฟนเก่าที่เคยบอกเลิกเราไปเพื่อไปคบคนใหม่ แต่พอไปไม่รอดกลับมาทำดีด้วย อะตอมจึงถามกลับแบบแสบ ๆ คัน ๆ ว่า 'อ้าว เฮ้ย ไม่เหมือนที่คุยกันไว้นี่นา'",
+                lyricHighlight: "“อ้าว เฮ้ย! ไม่เหมือนที่คุยกันไว้นี่นา ที่บอกว่าเธอจะเลือกเขาและไม่มีวันกลับมา...”",
+                highlights: [
+                    "กวาดรางวัลใหญ่ 5 รางวัลจากงาน JOOX Thailand Music Awards 2017 (รวมถึงเพลงแห่งปี)",
+                    "แนวเพลง: Funk-Pop / Soul จังหวะชวนโยก พร้อมท่อนเครื่องเป่าที่ติดหูสุด ๆ",
+                    "วลี 'อ้าว เฮ้ย ไม่เหมือนที่คุยกันไว้นี่นา' กลายเป็นคำฮิตติดปากคนไทยทั้งประเทศ"
+                ],
+                credits: ["คำร้อง/ทำนอง: ชนกันต์ รัตนอุดม", "รางวัล: Song of the Year 2017", "ยอดวิว MV: กว่า 200 ล้านวิว"]
+            },
+            {
+                id: "page5",
+                file: "page5.html",
+                menuTitle: "ช่วงนี้ (Karma)",
+                title: "ช่วงนี้ (Karma)",
+                subtitle: "เตือนสติคนเจ้าชู้ด้วยจังหวะ Funk-Soul สุดเท่ ระวังเวรกรรมจะตามทัน!",
+                releaseYear: "พ.ศ. 2560 (ค.ศ. 2017)",
+                album: "CYANTIST",
+                bpm: 112,
+                synthType: "karma",
+                badgeColor: "bg-indigo-600",
+                image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80",
+                fallbackText: "ATOM+-+KARMA",
+                story: "เพลงจังหวะสนุกอีกหนึ่งเพลงจากอัลบั้ม CYANTIST ที่อะตอมหยิบเอาเรื่อง 'กฎแห่งกรรม' มาเล่าในมุมมองร่วมสมัย เตือนคนที่ชอบทำร้ายความรู้สึกคนอื่นหรือคบซ้อนว่า 'ช่วงนี้' ให้ระวังตัวไว้ให้ดี เพราะสิ่งที่ทำไว้กำลังจะย้อนกลับมาหาตัวเอง",
+                lyricHighlight: "“ช่วงนี้ระวังตัวไว้ให้ดี ระวังจะโดนอย่างที่เธอเคยทำกับฉัน...”",
+                highlights: [
+                    "แนวเพลง: Soul-Funk โดดเด่นด้วยไลน์เบสและจังหวะกลองที่หนักแน่น",
+                    "มิวสิกวิดีโอมีสไตล์ย้อนยุคและอารมณ์ขันที่เป็นเอกลักษณ์",
+                    "เป็นเพลงที่สร้างความคึกคักในทุกโชว์การแสดงสดของอะตอม"
+                ],
+                credits: ["คำร้อง/ทำนอง: ชนกันต์ รัตนอุดม", "อัลบั้ม: CYANTIST", "สไตล์: Funk / Soul"]
+            },
+            {
+                id: "page6",
+                file: "page6.html",
+                menuTitle: "อย่าบอก",
+                title: "อย่าบอก (Don't Tell)",
+                subtitle: "ถ้าเธอไม่ได้รักกันจริง ๆ ก็อย่าพูดคำว่ารักออกมาให้ฉันต้องเสียใจอีกเลย",
+                releaseYear: "พ.ศ. 2560 (ค.ศ. 2017)",
+                album: "CYANTIST",
+                bpm: 80,
+                synthType: "scar",
+                badgeColor: "bg-sky-700",
+                image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80",
+                fallbackText: "ATOM+-+DONT+TELL",
+                story: "บทเพลงที่พูดถึงความสัมพันธ์ที่ฝ่ายหนึ่งหมดใจไปแล้ว แต่ยังคงฝืนพูดคำหวานหรือแสดงความห่วงใยเพราะความสงสาร อะตอมจึงถ่ายทอดความรู้สึกเจ็บปวดของคนที่รู้ความจริงว่า 'อย่าบอกว่ารัก ถ้าในใจเธอไม่มีฉันอีกแล้ว'",
+                lyricHighlight: "“อย่าบอกว่ารักกันเลย ถ้าเธอไม่ได้รู้สึก อย่าฝืนทำดีให้ฉันต้องคิดไปไกล...”",
+                highlights: [
+                    "แนวเพลง: R&B / Soul Ballad ที่เน้นอารมณ์ความละเอียดอ่อนของเสียงร้อง",
+                    "การเรียบเรียงดนตรีที่ค่อย ๆ ไต่ระดับอารมณ์จากเบาไปสู่จุดพีคในช่วงท้าย",
+                    "เนื้อเพลงคมคายตามแบบฉบับนักแต่งเพลงสายโซล"
+                ],
+                credits: ["คำร้อง/ทำนอง: ชนกันต์ รัตนอุดม", "อัลบั้ม: CYANTIST", "สังกัด: White Music"]
+            },
+            {
+                id: "page7",
+                file: "page7.html",
+                menuTitle: "Good Morning Teacher",
+                title: "Good Morning Teacher",
+                subtitle: "บทเรียนความรักจาก 'คุณครู' ที่สอนให้รู้จักความรักและสอนให้รู้จักความเจ็บปวด",
+                releaseYear: "พ.ศ. 2560 (ค.ศ. 2017)",
+                album: "CYANTIST",
+                bpm: 92,
+                synthType: "teacher",
+                badgeColor: "bg-emerald-600",
+                image: "https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=800&q=80",
+                fallbackText: "GOOD+MORNING+TEACHER",
+                story: "หนึ่งในเพลงที่แฟนเพลงยกให้เป็นมาสเตอร์พีซในอัลบั้ม CYANTIST อะตอมเปรียบเทียบคนรักเก่าเป็นเหมือน 'คุณครู' ที่เข้ามาสอนบทเรียนสำคัญในชีวิต ทั้งวิธีที่จะรักใครสักคนอย่างหมดหัวใจ และบทเรียนราคาแพงในวันที่ถูกทิ้งให้ต้องอยู่คนเดียว",
+                lyricHighlight: "“Good Morning Teacher วันนี้เธอสบายดีไหม ขอบคุณที่สอนให้ฉันเข้าใจว่าความรักเป็นอย่างไร...”",
+                highlights: [
+                    "แนวเพลง: Soul / Gospel-Pop ที่ให้ความรู้สึกอบอุ่นปนความคิดถึง",
+                    "ใช้ลูกเล่นคำทักทายในห้องเรียน 'Good Morning Teacher' มาเป็นชื่อเพลงได้อย่างน่าจดจำ",
+                    "ดนตรีมีกลิ่นอายวินเทจและเสียงประสานที่ไพเราะมาก"
+                ],
+                credits: ["คำร้อง/ทำนอง: ชนกันต์ รัตนอุดม", "อัลบั้ม: CYANTIST", "สไตล์: Vintage Soul-Pop"]
+            },
+            {
+                id: "page8",
+                file: "page8.html",
+                menuTitle: "รถคันเก่า",
+                title: "รถคันเก่า (Old Car)",
+                subtitle: "เปรียบเทียบความรักที่คบกันมานานกับรถคันเก่า ที่แม้จะไม่หรูหราแต่พาไปถึงจุดหมายเสมอ",
+                releaseYear: "พ.ศ. 2560 (ค.ศ. 2017)",
+                album: "CYANTIST",
+                bpm: 94,
+                synthType: "oldcar",
+                badgeColor: "bg-amber-600",
+                image: "https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=800&q=80",
+                fallbackText: "ATOM+-+OLD+CAR",
+                story: "เพลงรักมุมมองอบอุ่นแต่แฝงความน้อยใจเล็ก ๆ เมื่อคนรักเริ่มหันไปมองสิ่งใหม่ ๆ ที่ดูดีกว่า อะตอมจึงเปรียบตัวเองเป็น 'รถคันเก่า' ที่แม้จะวิ่งช้าและไม่ทันสมัยเหมือนรถคันใหม่ของใคร แต่ก็เป็นคันที่อยู่เคียงข้างและพาเธอฝ่าฟันทุกเส้นทางมาด้วยกัน",
+                lyricHighlight: "“อาจไม่สวยเหมือนคันใหม่ของใคร แต่รถคันเก่าคันนี้ไม่เคยทิ้งเธอไว้กลางทาง...”",
+                highlights: [
+                    "แนวเพลง: Soul-Pop จังหวะโยกสบาย ๆ ฟังเพลินตลอดทั้งเพลง",
+                    "การเปรียบเปรยเรื่องราวความรักกับสิ่งของใกล้ตัวที่เข้าใจง่ายและเห็นภาพชัดเจน",
+                    "เป็นเพลงที่นิยมเปิดฟังระหว่างขับรถเดินทาง"
+                ],
+                credits: ["คำร้อง/ทำนอง: ชนกันต์ รัตนอุดม", "อัลบั้ม: CYANTIST", "สไตล์: Easy Soul-Pop"]
+            },
+            {
+                id: "page9",
+                file: "page9.html",
+                menuTitle: "พอ",
+                title: "พอ (Enough)",
+                subtitle: "เมื่อความพยายามทั้งหมดไม่มีความหมาย ก็ถึงเวลาที่ต้องบอกตัวเองว่า 'พอ' เสียที",
+                releaseYear: "พ.ศ. 2561 (ค.ศ. 2018)",
+                album: "SIDETRACKS",
+                bpm: 75,
+                synthType: "dust",
+                badgeColor: "bg-blue-900",
+                image: "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=800&q=80",
+                fallbackText: "ATOM+-+ENOUGH",
+                story: "ซิงเกิลเปิดตัวโปรเจกต์อัลบั้มชุดที่ 2 'SIDETRACKS' ที่ถ่ายทอดจุดแตกหักของความสัมพันธ์ เมื่อฝ่ายหนึ่งพยายามประคับประคองทุกอย่างไว้เพียงลำพัง จนถึงวันที่เหนื่อยล้าเกินจะไปต่อ และตัดสินใจยอมรับความจริงเพื่อเดินออกมา",
+                lyricHighlight: "“พอเสียทีกับความรักที่ฉันต้องพยายามอยู่ฝ่ายเดียว...”",
+                highlights: [
+                    "แนวเพลง: Deep Soul Ballad ที่เน้นอารมณ์ความนิ่งลึกและโตขึ้น",
+                    "เป็นจุดเริ่มต้นของซาวด์ดนตรีในยุคอัลบั้ม SIDETRACKS",
+                    "มิวสิกวิดีโอถ่ายทอดอารมณ์ได้อย่างทรงพลัง"
+                ],
+                credits: ["คำร้อง/ทำนอง: ชนกันต์ รัตนอุดม", "อัลบั้ม: SIDETRACKS", "สังกัด: White Music"]
+            },
+            {
+                id: "page10",
+                file: "page10.html",
+                menuTitle: "อยู่นี่ไง",
+                title: "อยู่นี่ไง (Here I Am)",
+                subtitle: "เพลงรักแสนอบอุ่นสำหรับคนที่คอยอยู่เคียงข้าง ไม่ว่าโลกภายนอกจะโหดร้ายแค่ไหน",
+                releaseYear: "พ.ศ. 2562 (ค.ศ. 2019)",
+                album: "SIDETRACKS",
+                bpm: 98,
+                synthType: "please",
+                badgeColor: "bg-cyan-500",
+                image: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=800&q=80",
+                fallbackText: "ATOM+-+HERE+I+AM",
+                story: "เปลี่ยนบรรยากาศมาเป็นเพลงรักความหมายดี ๆ ที่ให้กำลังใจคนฟัง อะตอมเขียนเพลงนี้ขึ้นเพื่อเป็นตัวแทนของคนที่คอยซัพพอร์ตคนรักในวันที่เหนื่อยล้า เพียงแค่หันกลับมาก็จะเจอคนที่พร้อมรับฟังและกอดปลอบอยู่ตรงนี้เสมอ",
+                lyricHighlight: "“เหนื่อยไหมคนดี... ไม่ต้องกลัวอะไรทั้งนั้น เพราะฉันยังยืนอยู่นี่ไง...”",
+                highlights: [
+                    "แนวเพลง: Warm Soul-Pop เมโลดี้อบอุ่นและฟังสบาย",
+                    "เป็นเพลงรักบวก (Positive Song) ยอดนิยมของอะตอม ชนกันต์",
+                    "เหมาะสำหรับส่งให้คนสำคัญเพื่อบอกให้รู้ว่าเราอยู่ข้าง ๆ เสมอ"
+                ],
+                credits: ["คำร้อง/ทำนอง: ชนกันต์ รัตนอุดม", "อัลบั้ม: SIDETRACKS", "สไตล์: Warm Soul-Pop"]
+            },
+            {
+                id: "page11",
+                file: "page11.html",
+                menuTitle: "อย่าหาทำ",
+                title: "อย่าหาทำ (Don't)",
+                subtitle: "หยิบคำฮิตติดปากวัยรุ่นมาแต่งเป็นเพลงจังหวะสนุก เตือนใจคนคิดจะกลับไปหาแฟนเก่า",
+                releaseYear: "พ.ศ. 2563 (ค.ศ. 2020)",
+                album: "SIDETRACKS",
+                bpm: 116,
+                synthType: "aw",
+                badgeColor: "bg-teal-500",
+                image: "https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=800&q=80",
+                fallbackText: "ATOM+-+DONT",
+                story: "อะตอมหยิบคำสแลงสุดฮิตอย่าง 'อย่าหาทำ' มาสร้างสรรค์เป็นเพลงจังหวะสนุกสไตล์ Funk-Soul เพื่อเตือนสติเพื่อนหรือตัวเองที่กำลังใจอ่อนอยากกลับไปคืนดีกับคนที่เคยทำร้ายจิตใจซ้ำแล้วซ้ำเล่า",
+                lyricHighlight: "“อย่าหาทำเลยเธอ กลับไปเจ็บซ้ำ ๆ แบบเดิมมันไม่คุ้มกันหรอก...”",
+                highlights: [
+                    "แนวเพลง: Funk-Pop จังหวะสนุกสนาน ชวนเต้น",
+                    "เนื้อหาเข้ากับยุคสมัยและภาษาพูดของวัยรุ่นได้อย่างลงตัว",
+                    "สร้างสีสันความสนุกให้กับอัลบั้ม SIDETRACKS"
+                ],
+                credits: ["คำร้อง/ทำนอง: ชนกันต์ รัตนอุดม", "อัลบั้ม: SIDETRACKS", "สไตล์: Funk-Pop"]
+            },
+            {
+                id: "page12",
+                file: "page12.html",
+                menuTitle: "เจ็บจริง",
+                title: "เจ็บจริง (Hurt)",
+                subtitle: "ความเจ็บปวดที่ไม่ได้แค่พูดเล่น แต่รู้สึกพังทลายลงไปถึงข้างในหัวใจ",
+                releaseYear: "พ.ศ. 2564 (ค.ศ. 2021)",
+                album: "Single / White Music",
+                bpm: 78,
+                synthType: "scar",
+                badgeColor: "bg-indigo-800",
+                image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80",
+                fallbackText: "ATOM+-+HURT",
+                story: "บทเพลงที่สะท้อนความรู้สึกของคนที่ภายนอกดูเหมือนเข้มแข็งและยิ้มรับได้ทุกสถานการณ์ แต่เมื่ออยู่คนเดียวกลับต้องยอมรับความจริงว่าครั้งนี้ 'เจ็บจริง' เกินกว่าจะแกล้งทำเป็นไม่เป็นไรได้อีกต่อไป",
+                lyricHighlight: "“ที่ยิ้มให้เธอไม่ได้แปลว่าไม่เป็นไร ครั้งนี้ฉันเจ็บจริง...”",
+                highlights: [
+                    "แนวเพลง: Modern Soul / R&B ที่ผสมผสานซาวด์ร่วมสมัย",
+                    "ถ่ายทอดอารมณ์ความเปราะบางของความรู้สึกได้อย่างลึกซึ้ง",
+                    "ได้รับกระแสตอบรับอย่างดีเยี่ยมบนแพลตฟอร์มสตรีมมิง"
+                ],
+                credits: ["คำร้อง/ทำนอง: ชนกันต์ รัตนอุดม", "สังกัด: White Music", "สไตล์: Modern Soul R&B"]
+            },
+            {
+                id: "page13",
+                file: "page13.html",
+                menuTitle: "พอไหว",
+                title: "พอไหว (I'm Okay)",
+                subtitle: "คำตอบสั้น ๆ ของคนที่ยังไม่ลืม แต่พยายามประคองตัวเองให้ผ่านพ้นแต่ละวันไปได้",
+                releaseYear: "พ.ศ. 2565 (ค.ศ. 2022)",
+                album: "exit",
+                bpm: 84,
+                synthType: "teacher",
+                badgeColor: "bg-sky-600",
+                image: "https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=800&q=80",
+                fallbackText: "ATOM+-+IM+OKAY",
+                story: "เพลงจากอัลบั้มชุดที่ 3 'exit' ที่เล่าถึงช่วงเวลาของการฟื้นฟูหัวใจหลังเลิกรา เมื่อมีคนถามว่าเป็นอย่างไรบ้าง คำตอบที่ได้ไม่ใช่ 'สบายดี' แต่เป็นคำว่า 'พอไหว' ซึ่งสะท้อนความจริงของคนที่กำลังเรียนรู้ที่จะอยู่คนเดียวให้ได้",
+                lyricHighlight: "“ถามว่าฉันเป็นยังไง ก็คงต้องตอบว่าพอไหว แม้ในใจจะยังคิดถึงเธออยู่...”",
+                highlights: [
+                    "แนวเพลง: Soul-Pop / Acoustic ที่มีความละมุนและเติบโตขึ้น",
+                    "เป็นหนึ่งในเพลงเด่นจากอัลบั้ม 'exit' (2024)",
+                    "แสดงให้เห็นพัฒนาการด้านการเขียนเนื้อเพลงที่เรียบง่ายแต่กินใจ"
+                ],
+                credits: ["คำร้อง/ทำนอง: ชนกันต์ รัตนอุดม", "อัลบั้ม: exit", "สังกัด: White Music"]
+            },
+            {
+                id: "page14",
+                file: "page14.html",
+                menuTitle: "เกิดใหม่เป็นเขา",
+                title: "เกิดใหม่เป็นเขา (Reborn)",
+                subtitle: "ถ้าเลือกได้ก็อยากลองเกิดใหม่เป็นคนที่เธอรัก จะได้รู้ว่าการถูกรักมันรู้สึกอย่างไร",
+                releaseYear: "พ.ศ. 2566 (ค.ศ. 2023)",
+                album: "exit",
+                bpm: 76,
+                synthType: "dust",
+                badgeColor: "bg-blue-950",
+                image: "https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?auto=format&fit=crop&w=800&q=80",
+                fallbackText: "ATOM+-+REBORN",
+                story: "ซิงเกิลช้าสุดเข้มข้นจากอัลบั้ม 'exit' กับไอเดียการตั้งคำถามสุดเจ็บปวดว่า ถ้าคนเราเลือกเกิดใหม่ได้ ก็อยากลองเกิดใหม่เป็น 'เขาคนนั้น' ที่เธอรักหมดหัวใจ เพื่อจะได้สัมผัสความรักที่เธอไม่เคยมอบให้เราเลย",
+                lyricHighlight: "“ถ้าชาติหน้ามีจริง ฉันขอเกิดใหม่เป็นเขา คนที่เธอยอมให้ทั้งหัวใจ...”",
+                highlights: [
+                    "แนวเพลง: Soul Ballad ที่เข้มข้นทั้งดนตรีและอารมณ์เสียงร้อง",
+                    "เป็นเพลงไฮไลต์สำคัญของอัลบั้ม 'exit'",
+                    "ได้รับคำชื่นชมในเรื่องการเปรียบเปรยเนื้อหาที่แปลกใหม่และสะเทือนอารมณ์"
+                ],
+                credits: ["คำร้อง/ทำนอง: ชนกันต์ รัตนอุดม", "อัลบั้ม: exit", "สังกัด: White Music"]
+            },
+            {
+                id: "related",
+                file: "related.html",
+                menuTitle: "เว็บไซต์ที่เกี่ยวข้อง",
+                title: "ช่องทางติดตาม Official ของ อะตอม ชนกันต์",
+                subtitle: "รวมลิงก์รับฟังผลงานเพลง มิวสิกวิดีโอ และโซเชียลมีเดียอย่างเป็นทางการ",
+                bpm: 96,
+                synthType: "please",
+                badgeColor: "bg-cyan-600",
+                isSpecial: "related"
+            },
+            {
+                id: "page15",
+                file: "page15.html",
+                menuTitle: "ผู้จัดทำ",
+                title: "ข้อมูลผู้จัดทำเว็บไซต์ (Creator Profile)",
+                subtitle: "โครงงานวิชาการสร้างเว็บไซต์ด้วยภาษา HTML (Workshop Y2K Frameset)",
+                bpm: 96,
+                synthType: "please",
+                badgeColor: "bg-blue-700",
+                isSpecial: "creator"
+            }
+        ];
+
+        let currentPageId = "home";
+        let currentCodeTab = "index.html";
+
+        // ==================================================================
+        // 1. RENDER LEFT MENU & RIGHT CONTENT
+        // ==================================================================
+        function initMenu() {
+            const menuContainer = document.getElementById("menu-list");
+            menuContainer.innerHTML = "";
+
+            pagesData.forEach((item, index) => {
+                const link = document.createElement("a");
+                link.href = `#${item.file}`;
+                link.id = `menu-item-${item.id}`;
+                link.className = "retro-link text-sm sm:text-base";
+                link.innerHTML = `${item.menuTitle}`;
+                link.onclick = (e) => {
+                    e.preventDefault();
+                    loadPage(item.id);
+                };
+                menuContainer.appendChild(link);
+            });
+        }
+
+        function loadPage(pageId) {
+            const page = pagesData.find(p => p.id === pageId) || pagesData[0];
+            currentPageId = page.id;
+
+            // อัปเดตสถานะ Active บนเมนูด้านซ้าย
+            document.querySelectorAll(".retro-link").forEach(el => el.classList.remove("active-menu"));
+            const activeLink = document.getElementById(`menu-item-${page.id}`);
+            if (activeLink) activeLink.classList.add("active-menu");
+
+            // อัปเดต Address Bar และป้ายชื่อไฟล์จำลอง
+            document.getElementById("current-url-display").textContent = 
+                `file:///C:/Users/Administrator/Desktop/Atom_Chanakan/${page.file} (target="right")`;
+            document.getElementById("active-file-tag").textContent = `กำลังแสดงไฟล์: ${page.file}`;
+            document.getElementById("status-bar-text").textContent = `เปิดหน้า "${page.menuTitle}" (${page.file}) ของ อะตอม ชนกันต์ สำเร็จ`;
+            document.getElementById("tab-current-genre").textContent = `${page.file} (${page.menuTitle})`;
+
+            // อัปเดตชื่อเพลงในเครื่องเล่น Atom E-Piano Synth
+            document.getElementById("player-genre-title").textContent = `เพลง: ${page.menuTitle}`;
+            document.getElementById("player-bpm-info").textContent = `BPM: ${page.bpm} | ${page.album || "Atom Chanakan"}`;
+
+            // หากกำลังเล่นเพลงอยู่ ให้เปลี่ยนทำนองเพลงตามเพลงที่เลือกทันที
+            if (isPlaying) {
+                restartSynthLoop();
+            }
+
+            const container = document.getElementById("right-content-area");
+
+            // กรณีหน้าพิเศษ: เว็บไซต์ที่เกี่ยวข้อง
+            if (page.isSpecial === "related") {
+                container.innerHTML = renderRelatedPage(page);
+                return;
+            }
+
+            // กรณีหน้าพิเศษ: ผู้จัดทำ (page15.html)
+            if (page.isSpecial === "creator") {
+                container.innerHTML = renderCreatorPage(page);
+                return;
+            }
+
+            // หน้าแสดงข้อมูลประวัติอะตอม (right.html) และรายละเอียดแต่ละบทเพลง (page1.html - page14.html)
+            container.innerHTML = `
+                <article class="animate-fadeIn">
+                    <!-- หัวข้อเรื่องสไตล์ Y2K -->
+                    <div class="text-center mb-6">
+                        <div class="flex flex-wrap items-center justify-center gap-2 mb-2">
+                            <span class="inline-block ${page.badgeColor} text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                                ${page.isArtistBio ? "ARTIST PROFILE" : "SINGLE TRACK"} • ${page.file}
+                            </span>
+                            <span class="inline-block bg-cyan-100 text-cyan-900 border border-cyan-300 text-xs font-bold px-3 py-1 rounded-full">
+                                💿 อัลบั้ม: ${page.album}
+                            </span>
+                        </div>
+                        <h1 class="text-2xl sm:text-4xl font-bold text-gray-900 mb-2">
+                            ${page.title}
+                        </h1>
+                        <p class="text-sm sm:text-base text-blue-800 font-semibold">
+                            "${page.subtitle}"
+                        </p>
+                    </div>
+
+                    <!-- กรอบรูปภาพประกอบพร้อม Fallback -->
+                    <div class="win98-window p-2 max-w-xl mx-auto mb-6 rounded-lg bg-[#d4d0c8]">
+                        <div class="bg-black rounded overflow-hidden relative">
+                            <img 
+                                src="${page.image}" 
+                                alt="${page.title}"
+                                onerror="this.onerror=null; this.src='https://placehold.co/800x420/003366/00ffff?text=${page.fallbackText}';"
+                                class="w-full h-52 sm:h-64 object-cover"
+                            >
+                            <div class="bg-black/85 text-white text-xs px-3 py-1.5 flex items-center justify-between font-pixel">
+                                <span>${page.releaseYear}</span>
+                                <span class="text-[#00ffff]">TEMPO: ${page.bpm} BPM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- กล่องท่อนฮุค / โควตเด่นของเพลง -->
+                    <div class="bg-gradient-to-r from-cyan-50 via-blue-50 to-cyan-50 border-l-4 border-blue-700 rounded-r-xl p-4 mb-5 shadow-2xs">
+                        <div class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-1">
+                            ${page.isArtistBio ? "💬 คำกล่าวของ อะตอม ชนกันต์" : "🎵 ท่อนฮุค / เนื้อเพลงเด่น"}
+                        </div>
+                        <p class="text-base sm:text-lg font-bold text-gray-900 italic">
+                            ${page.lyricHighlight}
+                        </p>
+                    </div>
+
+                    <!-- เนื้อหาเรื่องราวและความหมายของเพลง -->
+                    <div class="bg-white border-2 border-cyan-200 rounded-xl p-4 sm:p-6 shadow-sm mb-5">
+                        <h3 class="text-lg sm:text-xl font-bold text-blue-950 mb-2 flex items-center gap-2">
+                            <span>📖</span>
+                            <span>${page.isArtistBio ? "ประวัติและเส้นทางดนตรี" : "เรื่องราวและความหมายของบทเพลง"}</span>
+                        </h3>
+                        <p class="text-gray-800 text-sm sm:text-base leading-relaxed indent-8">
+                            ${page.story}
+                        </p>
+                    </div>
+
+                    <!-- กล่อง 2 คอลัมน์: จุดเด่นของเพลง & เครดิตผลงาน -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-cyan-50/70 border-2 border-cyan-200 rounded-xl p-4">
+                            <h3 class="text-base sm:text-lg font-bold text-cyan-950 mb-3 flex items-center gap-2">
+                                <span>🎼</span>
+                                <span>${page.isArtistBio ? "ความสำเร็จและผลงานเด่น" : "รายละเอียดทางดนตรี"}</span>
+                            </h3>
+                            <ul class="space-y-2 text-sm text-gray-800">
+                                ${page.highlights.map(c => `
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-cyan-600 font-bold">✦</span>
+                                        <span>${c}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="bg-blue-50/80 border-2 border-blue-200 rounded-xl p-4 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-blue-950 mb-3 flex items-center gap-2">
+                                    <span>🏷️</span>
+                                    <span>${page.isArtistBio ? "ผลงานแต่งเพลงให้ศิลปินอื่น" : "ข้อมูลเครดิตเพลง (Credits)"}</span>
+                                </h3>
+                                <div class="flex flex-wrap gap-2">
+                                    ${page.credits.map(credit => `
+                                        <span class="bg-white border border-blue-300 text-blue-950 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold shadow-2xs">
+                                            💿 ${credit}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-blue-200">
+                                <button onclick="playGenreSample('${page.id}')" class="win98-btn w-full py-2 px-3 rounded text-xs sm:text-sm font-bold text-blue-950 flex items-center justify-center gap-2">
+                                    <span>🎹</span>
+                                    <span>เล่นทำนองเปียโนไฟฟ้าเพลง "${page.menuTitle}"</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ปุ่มเลื่อนหน้าถัดไป / ย้อนกลับ แบบ Frameset Navigation -->
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-300">
+                        ${getPrevNextButtons(page.id)}
+                    </div>
+                </article>
+            `;
+        }
+
+        function getPrevNextButtons(currentId) {
+            const idx = pagesData.findIndex(p => p.id === currentId);
+            const prev = idx > 0 ? pagesData[idx - 1] : null;
+            const next = idx < pagesData.length - 1 ? pagesData[idx + 1] : null;
+
+            return `
+                <div>
+                    ${prev ? `<button onclick="loadPage('${prev.id}')" class="win98-btn px-3 py-1.5 text-xs sm:text-sm font-bold rounded">⬅️ ก่อนหน้า (${prev.menuTitle})</button>` : '<span></span>'}
+                </div>
+                <div>
+                    ${next ? `<button onclick="loadPage('${next.id}')" class="win98-btn px-3 py-1.5 text-xs sm:text-sm font-bold rounded">ถัดไป (${next.menuTitle}) ➡️</button>` : '<span></span>'}
+                </div>
+            `;
+        }
+
+        // หน้าพิเศษ: เว็บไซต์ที่เกี่ยวข้อง (ช่องทางติดตาม Official ของ อะตอม ชนกันต์)
+        function renderRelatedPage(page) {
+            const links = [
+                {
+                    name: "OfficialWhiteMusic (YouTube Channel)",
+                    url: "https://www.youtube.com/@OfficialWhiteMusic",
+                    desc: "รับชมมิวสิกวิดีโออย่างเป็นทางการของ อะตอม ชนกันต์ เช่น Please, ทางของฝุ่น, อ้าว และอีกมากมาย"
+                },
+                {
+                    name: "Atom Chanakan - Spotify Artist Profile",
+                    url: "https://open.spotify.com/search/Atom%20Chanakan",
+                    desc: "ฟังเพลงทุกอัลบั้มของ อะตอม ชนกันต์ ทั้ง CYANTIST, SIDETRACKS และ exit แบบถูกลิขสิทธิ์"
+                },
+                {
+                    name: "Instagram: @atomoatom",
+                    url: "https://www.instagram.com/atomoatom/",
+                    desc: "ติดตามไลฟ์สไตล์ ตารางงานคอนเสิร์ต และเบื้องหลังการทำงานเพลงของ อะตอม ชนกันต์"
+                },
+                {
+                    name: "W3Schools HTML Tutorial (สำหรับฝึกเขียนเว็บ)",
+                    url: "https://www.w3schools.com/html/",
+                    desc: "แหล่งเรียนรู้คำสั่ง HTML Frameset และการสร้างเว็บไซต์สำหรับนักเรียน"
+                }
+            ];
+
+            return `
+                <div>
+                    <div class="text-center mb-6">
+                        <span class="inline-block bg-cyan-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-2">
+                            Official Links • related.html
+                        </span>
+                        <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">${page.title}</h1>
+                        <p class="text-sm text-gray-600">${page.subtitle}</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        ${links.map(item => `
+                            <div class="win98-window p-4 rounded-lg bg-[#eef8ff] flex flex-col justify-between">
+                                <div>
+                                    <h3 class="font-bold text-blue-950 text-base mb-1">🌐 ${item.name}</h3>
+                                    <p class="text-xs sm:text-sm text-gray-700 mb-3">${item.desc}</p>
+                                </div>
+                                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="win98-btn text-center py-1.5 px-3 text-xs font-bold text-blue-900 rounded block">
+                                    เปิดลิงก์ภายนอก ↗
+                                </a>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-300">
+                        ${getPrevNextButtons(page.id)}
+                    </div>
+                </div>
+            `;
+        }
+
+        // หน้าพิเศษ: ผู้จัดทำ (page15.html) พร้อมฟอร์มปรับแก้ข้อมูลได้ทันที
+        function renderCreatorPage(page) {
+            return `
+                <div>
+                    <div class="text-center mb-6">
+                        <span class="inline-block bg-pink-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-2">
+                            Creator Profile • page15.html
+                        </span>
+                        <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-1">${page.title}</h1>
+                        <p class="text-sm text-gray-600">${page.subtitle}</p>
+                    </div>
+
+                    <div class="win98-window max-w-2xl mx-auto p-4 sm:p-6 rounded-xl bg-[#e6f3fc] mb-6">
+                        <div class="flex flex-col sm:flex-row items-center gap-5">
+                            <!-- อวตารสไตล์ Y2K -->
+                            <div class="w-28 h-28 rounded-2xl bg-gradient-to-tr from-blue-600 via-cyan-400 to-teal-300 p-1 shadow-md shrink-0">
+                                <div class="w-full h-full bg-white rounded-xl flex flex-col items-center justify-center text-center p-2">
+                                    <span class="text-4xl">🧑‍💻</span>
+                                    <span class="font-pixel text-xs text-blue-800 font-bold mt-1">WEB CREATOR</span>
+                                </div>
+                            </div>
+
+                            <!-- รายละเอียดข้อมูลผู้จัดทำ -->
+                            <div class="flex-1 text-center sm:text-left space-y-1.5">
+                                <h2 class="text-xl font-bold text-blue-950">${creatorProfile.name}</h2>
+                                <p class="text-sm text-gray-800"><b>ชื่อเล่น:</b> ${creatorProfile.nickname}</p>
+                                <p class="text-sm text-gray-800"><b>ระดับชั้น / เลขที่:</b> ${creatorProfile.grade} (${creatorProfile.studentId})</p>
+                                <p class="text-sm text-gray-800"><b>สถานศึกษา:</b> ${creatorProfile.school}</p>
+                                <p class="text-sm text-gray-800"><b>เพลงโปรดของพี่อะตอม:</b> ${creatorProfile.favoriteSong}</p>
+                                <div class="bg-cyan-100 border border-cyan-400 rounded px-3 py-1.5 text-xs text-blue-950 font-semibold mt-2">
+                                    "${creatorProfile.motto}"
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ฟอร์มแก้ไขข้อมูลผู้จัดทำ (เพื่อให้ผู้ใช้นำไปปรับเป็นชื่อตัวเองก่อนส่งงานหรือคัดลอกโค้ด) -->
+                        <div class="mt-6 pt-4 border-t-2 border-gray-400">
+                            <h3 class="text-sm font-bold text-gray-900 mb-3">✏️ แก้ไขข้อมูลผู้จัดทำ (อัปเดตลงในโค้ด page15.html อัตโนมัติ)</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                                <div>
+                                    <label class="block font-semibold text-gray-700 mb-0.5">ชื่อ - นามสกุล:</label>
+                                    <input type="text" id="input-creator-name" value="${creatorProfile.name}" class="win98-inset w-full px-2.5 py-1.5 rounded">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-gray-700 mb-0.5">ชื่อเล่น:</label>
+                                    <input type="text" id="input-creator-nick" value="${creatorProfile.nickname}" class="win98-inset w-full px-2.5 py-1.5 rounded">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-gray-700 mb-0.5">ชั้น / ห้อง:</label>
+                                    <input type="text" id="input-creator-grade" value="${creatorProfile.grade}" class="win98-inset w-full px-2.5 py-1.5 rounded">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-gray-700 mb-0.5">เลขที่:</label>
+                                    <input type="text" id="input-creator-id" value="${creatorProfile.studentId}" class="win98-inset w-full px-2.5 py-1.5 rounded">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block font-semibold text-gray-700 mb-0.5">โรงเรียน / สถานศึกษา:</label>
+                                    <input type="text" id="input-creator-school" value="${creatorProfile.school}" class="win98-inset w-full px-2.5 py-1.5 rounded">
+                                </div>
+                            </div>
+                            <div class="mt-3 flex items-center justify-between">
+                                <span id="creator-save-msg" class="text-xs font-bold text-green-700"></span>
+                                <button onclick="saveCreatorProfile()" class="win98-btn px-4 py-1.5 text-xs sm:text-sm font-bold text-blue-900 rounded">
+                                    💾 บันทึกข้อมูลผู้จัดทำ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-300">
+                        ${getPrevNextButtons(page.id)}
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveCreatorProfile() {
+            creatorProfile.name = document.getElementById("input-creator-name").value || creatorProfile.name;
+            creatorProfile.nickname = document.getElementById("input-creator-nick").value || creatorProfile.nickname;
+            creatorProfile.grade = document.getElementById("input-creator-grade").value || creatorProfile.grade;
+            creatorProfile.studentId = document.getElementById("input-creator-id").value || creatorProfile.studentId;
+            creatorProfile.school = document.getElementById("input-creator-school").value || creatorProfile.school;
+
+            loadPage("page15");
+            const msg = document.getElementById("creator-save-msg");
+            if (msg) {
+                msg.textContent = "✓ บันทึกข้อมูลเรียบร้อยแล้ว!";
+                setTimeout(() => { if(msg) msg.textContent = ""; }, 3000);
+            }
+        }
+
+        // ==================================================================
+        // 2. ATOM ELECTRIC PIANO SYNTH ENGINE (Web Audio API - ไม่ใช้ไฟล์เสียงภายนอก)
+        // ==================================================================
+        let audioCtx = null;
+        let isPlaying = false;
+        let synthInterval = null;
+        let stepIndex = 0;
+
+        // ทำนองคอร์ดเปียโนไฟฟ้าสไตล์ Soul-Pop จำลองอารมณ์เพลงของ อะตอม ชนกันต์
+        const genrePatterns = {
+            please:  { notes: [261.63, 329.63, 392.00, 493.88, 440.00, 392.00, 329.63, 293.66], wave: "triangle" },
+            scar:    { notes: [220.00, 261.63, 329.63, 392.00, 349.23, 329.63, 293.66, 246.94], wave: "sine" },
+            dust:    { notes: [196.00, 246.94, 293.66, 369.99, 329.63, 293.66, 246.94, 220.00], wave: "sine" },
+            aw:      { notes: [261.63, 329.63, 392.00, 0,      349.23, 440.00, 523.25, 392.00], wave: "triangle" },
+            karma:   { notes: [130.81, 261.63, 0,      233.08, 261.63, 293.66, 329.63, 261.63], wave: "sawtooth" },
+            teacher: { notes: [293.66, 349.23, 440.00, 523.25, 493.88, 440.00, 392.00, 349.23], wave: "triangle" },
+            oldcar:  { notes: [246.94, 293.66, 369.99, 440.00, 392.00, 369.99, 329.63, 293.66], wave: "triangle" }
+        };
+
+        function playTone(freq, waveType, duration) {
+            if (!freq || freq <= 0) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = waveType;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                // ลดความดังให้นุ่มนวลไม่แสบหู
+                const maxVol = waveType === "sawtooth" || waveType === "square" ? 0.08 : 0.16;
+                gain.gain.setValueAtTime(maxVol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.warn("Audio playback warning:", e);
+            }
+        }
+
+        function updateVisualizer(active) {
+            const bars = document.querySelectorAll("#visualizer-bars div");
+            bars.forEach(bar => {
+                if (!active) {
+                    bar.style.height = "4px";
+                } else {
+                    const randH = Math.floor(Math.random() * 16) + 4;
+                    bar.style.height = `${randH}px`;
+                }
+            });
+        }
+
+        function restartSynthLoop() {
+            if (synthInterval) clearInterval(synthInterval);
+            const page = pagesData.find(p => p.id === currentPageId) || pagesData[0];
+            const pattern = genrePatterns[page.synthType] || genrePatterns.please;
+            const stepMs = Math.round((60 / page.bpm) * 1000 / 2);
+
+            stepIndex = 0;
+            synthInterval = setInterval(() => {
+                const note = pattern.notes[stepIndex % pattern.notes.length];
+                playTone(note, pattern.wave, (stepMs / 1000) * 0.9);
+                updateVisualizer(true);
+                stepIndex++;
+            }, stepMs);
+        }
+
+        function togglePlayMusic() {
+            if (isPlaying) {
+                stopMusic();
+            } else {
+                isPlaying = true;
+                document.getElementById("audio-status-badge").textContent = "PLAYING";
+                document.getElementById("audio-status-badge").className = "font-pixel text-[11px] px-1.5 bg-green-600 text-white rounded";
+                document.getElementById("cd-icon").classList.remove("cd-paused");
+                document.getElementById("btn-play-pause").innerHTML = "<span>⏸️</span> <span>กำลังเล่น...</span>";
+                restartSynthLoop();
+            }
+        }
+
+        function playGenreSample(pageId) {
+            if (currentPageId !== pageId) {
+                loadPage(pageId);
+            }
+            if (!isPlaying) {
+                togglePlayMusic();
+            } else {
+                restartSynthLoop();
+            }
+        }
+
+        function playPrevSong() {
+            const idx = pagesData.findIndex(p => p.id === currentPageId);
+            const prevIdx = idx > 0 ? idx - 1 : pagesData.length - 1;
+            loadPage(pagesData[prevIdx].id);
+            if (!isPlaying) togglePlayMusic();
+        }
+
+        function stopMusic() {
+            isPlaying = false;
+            if (synthInterval) clearInterval(synthInterval);
+            document.getElementById("audio-status-badge").textContent = "STOPPED";
+            document.getElementById("audio-status-badge").className = "font-pixel text-[11px] px-1.5 bg-gray-800 text-gray-400 rounded";
+            document.getElementById("cd-icon").classList.add("cd-paused");
+            document.getElementById("btn-play-pause").innerHTML = "<span>▶️</span> <span>เล่นทำนอง</span>";
+            updateVisualizer(false);
+        }
+
+        // ==================================================================
+        // 3. ATOM HTML FRAMESET CODE GENERATOR (สร้างโค้ดแยกไฟล์สำหรับส่งงาน)
+        // ==================================================================
+        function generateFileCode(tabName) {
+            if (tabName === "index.html") {
+                return `<HTML>
+<HEAD>
+    <TITLE>Atom Chanakan - Soul & Pop Music</TITLE>
+    <meta http-equiv="content-Type" content="text/html; charset=UTF-8"/>
+</HEAD>
+    <!-- สร้าง frame แถวขึ้นมา -->
+    <frameset rows="25%,75%">
+        <frame name="top" noresize="noresize" src="top.html">
+        <frameset cols="20%,80%">
+            <frame name="left" noresize="noresize" src="left.html">
+            <frame name="right" noresize="noresize" src="right.html">
+        </frameset>
+    </frameset>
+    <!-- tag ปิดของ frame แถว -->
+</HTML>`;
+            }
+
+            if (tabName === "top.html") {
+                return `<html>
+<head>
+    <title>เฟรมบน - อะตอม ชนกันต์</title>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+</head>
+<body bgcolor="#00b4db">
+    <center>
+        <b>
+            <font face="TH kodchasal" size="10" color="#ffffff">
+                <marquee>ATOM CHANAKAN - รวมผลงานเพลง อะตอม ชนกันต์ รัตนอุดม</marquee>
+            </font>
+        </b>
+    </center>
+</body>
+</html>`;
+            }
+
+            if (tabName === "left.html") {
+                return `<HTML>
+<HEAD>
+    <TITLE>เฟรมซ้าย - รายชื่อเพลง</TITLE>
+    <meta http-equiv="content-Type" content="text/html; charset=UTF-8"/>
+</HEAD>
+<BODY bgcolor="#eef8ff" Text="black">
+    <br>
+    <center><b><font face="TH kodchasal" size="6">เมนูหลัก</font></b></center>
+    <center>
+        <a href="index.html" target="_top">หน้าแรก</a><br>
+        <a href="page1.html" target="right">Please</a><br>
+        <a href="page2.html" target="right">แผลเป็น (Scar)</a><br>
+        <a href="page3.html" target="right">ทางของฝุ่น (Dust)</a><br>
+        <a href="page4.html" target="right">อ้าว</a><br>
+        <a href="page5.html" target="right">ช่วงนี้ (Karma)</a><br>
+        <a href="page6.html" target="right">อย่าบอก</a><br>
+        <a href="page7.html" target="right">Good Morning Teacher</a><br>
+        <a href="page8.html" target="right">รถคันเก่า</a><br>
+        <a href="page9.html" target="right">พอ</a><br>
+        <a href="page10.html" target="right">อยู่นี่ไง</a><br>
+        <a href="page11.html" target="right">อย่าหาทำ</a><br>
+        <a href="page12.html" target="right">เจ็บจริง</a><br>
+        <a href="page13.html" target="right">พอไหว</a><br>
+        <a href="page14.html" target="right">เกิดใหม่เป็นเขา</a><br>
+        <a href="related.html" target="right">เว็บไซต์ที่เกี่ยวข้อง</a><br>
+        <a href="page15.html" target="right">ผู้จัดทำ</a><br>
+    </center>
+</BODY>
+</HTML>`;
+            }
+
+            if (tabName === "right.html") {
+                const home = pagesData[0];
+                return `<html>
+<head>
+    <title>หน้าแรก - อะตอม ชนกันต์</title>
+    <meta http-equiv="content-Type" content="text/html; charset=UTF-8"/>
+</head>
+<BODY bgcolor="#f9fcff">
+    <font face="TH kodchasal" size="6">
+        <center><H2>${home.title}</H2></center>
+    </font>
+    <center>
+        <p><img src="${home.image}" height="220" align="center"></p>
+    </center>
+    <center>
+        <b>
+            <font face="TH kodchasal" size="4">
+                ${home.story}
+            </font>
+        </b>
+    </center>
+</BODY>
+</html>`;
+            }
+
+            // กรณีแท็บหน้าปัจจุบัน (page1.html - page15.html)
+            const page = pagesData.find(p => p.id === currentPageId) || pagesData[1];
+            if (page.isSpecial === "creator") {
+                return `<html>
+<head>
+    <title>ผู้จัดทำ</title>
+    <meta http-equiv="content-Type" content="text/html; charset=UTF-8"/>
+</head>
+<BODY bgcolor="#f9fcff">
+    <font face="TH kodchasal" size="6">
+        <center><H2>ข้อมูลผู้จัดทำเว็บไซต์</H2></center>
+    </font>
+    <center>
+        <b>
+            <font face="TH kodchasal" size="5">
+                ชื่อ-นามสกุล: ${creatorProfile.name}<br>
+                ชื่อเล่น: ${creatorProfile.nickname}<br>
+                ชั้น: ${creatorProfile.grade} ${creatorProfile.studentId}<br>
+                โรงเรียน: ${creatorProfile.school}<br>
+                เพลงโปรดของพี่อะตอม: ${creatorProfile.favoriteSong}
+            </font>
+        </b>
+    </center>
+</BODY>
+</html>`;
+            }
+
+            return `<html>
+<head>
+    <title>${page.menuTitle} - อะตอม ชนกันต์</title>
+    <meta http-equiv="content-Type" content="text/html; charset=UTF-8"/>
+</head>
+<BODY bgcolor="#f9fcff">
+    <font face="TH kodchasal" size="6">
+        <center><H2>${page.title}</H2></center>
+    </font>
+    <center>
+        <p><img src="${page.image || 'https://placehold.co/400x200'}" height="200" align="center"></p>
+    </center>
+    <center>
+        <b>
+            <font face="TH kodchasal" size="4">
+                ${page.story || page.subtitle}<br><br>
+                ท่อนฮุคเด่น: ${page.lyricHighlight || ''}
+            </font>
+        </b>
+    </center>
+</BODY>
+</html>`;
+        }
+
+        function openCodeModal() {
+            const modal = document.getElementById("code-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            selectCodeTab(currentCodeTab);
+        }
+
+        function openSingleFileCode() {
+            const page = pagesData.find(p => p.id === currentPageId) || pagesData[0];
+            openCodeModal();
+            if (page.file === "right.html") {
+                selectCodeTab("right.html");
+            } else {
+                selectCodeTab("current_page");
+            }
+        }
+
+        function closeCodeModal() {
+            const modal = document.getElementById("code-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function selectCodeTab(tabName) {
+            currentCodeTab = tabName;
+            document.querySelectorAll(".code-tab").forEach(btn => {
+                btn.classList.remove("active", "bg-yellow-200");
+                if (btn.getAttribute("data-tab") === tabName) {
+                    btn.classList.add("active", "bg-yellow-200");
+                }
+            });
+            document.getElementById("code-output-box").textContent = generateFileCode(tabName);
+            document.getElementById("copy-feedback").textContent = "";
+        }
+
+        function copyGeneratedCode() {
+            const codeText = document.getElementById("code-output-box").textContent;
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = codeText;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand("copy");
+                document.getElementById("copy-feedback").textContent = "✓ คัดลอกโค้ดลงคลิปบอร์ดเรียบร้อยแล้ว! นำไปวางใน Atom ได้เลย";
+            } catch (err) {
+                document.getElementById("copy-feedback").textContent = "⚠️ ไม่สามารถคัดลอกอัตโนมัติ กรุณากด Ctrl+C";
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บเสร็จ
+        window.onload = function () {
+            initMenu();
+            loadPage("home");
+        };
+    </script>
+</body>
+</html>
